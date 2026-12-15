@@ -1,0 +1,68 @@
+name: mahoraga-ai-soc
+x-python-health: &python-health
+  interval: 10s
+  timeout: 5s
+  retries: 10
+  start_period: 15s
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: mahoraga
+      POSTGRES_DB: mahoraga
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Execute python docker/init_env.py}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mahoraga -d mahoraga"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    restart: unless-stopped
+  ai-engine:
+    build: ./ai_engine
+    environment:
+      SOC_TIMEZONE: ${SOC_TIMEZONE:-America/Sao_Paulo}
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    healthcheck:
+      <<: *python-health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=4)"]
+    restart: unless-stopped
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://mahoraga:${POSTGRES_PASSWORD}@postgres:5432/mahoraga
+      JWT_SECRET: ${JWT_SECRET:?Configure JWT_SECRET}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Configure ADMIN_PASSWORD}
+      ANALYST_PASSWORD: ${ANALYST_PASSWORD:?Configure ANALYST_PASSWORD}
+      AI_ENGINE_URL: http://ai-engine:8001
+      AGENT_TOKEN: ${AGENT_TOKEN:?Execute python docker/init_env.py}
+      # Splunk é opcional: sem URL e token, a integração fica desconectada.
+      SPLUNK_URL: ${SPLUNK_URL:-}
+      SPLUNK_HEC_URL: ${SPLUNK_HEC_URL:-}
+      SPLUNK_TOKEN: ${SPLUNK_TOKEN:-}
+      SPLUNK_HEC_TOKEN: ${SPLUNK_HEC_TOKEN:-}
+      SPLUNK_VERIFY_TLS: ${SPLUNK_VERIFY_TLS:-true}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ai-engine:
+        condition: service_healthy
+    healthcheck:
+      <<: *python-health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)"]
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  data:
+

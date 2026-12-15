@@ -1,0 +1,4 @@
+source,host,src_ip,dst_ip,dst_port,bytes_out,action,count,criticality,message
+firewall,fw-edge-02,10.3.0.18,198.51.100.23,443,523900000,allow,1,5,"Firewall anomalous outbound data transfer, large upload"
+firewall,fw-edge-02,198.51.100.23,10.3.0.18,8080,29353,deny,41,5,Firewall multiple denied connections port scan
+firewall,fw-edge-03,10.3.0.12,192.0.2.60,443,1024,allow,1,2,Internal application HTTPS health check

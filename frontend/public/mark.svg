@@ -1,0 +1,17 @@
+<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <linearGradient id="c" x1="0" y1="0" x2="0.87" y2="1"><stop stop-color="#68f9ea"/><stop offset="1" stop-color="#0bbffc"/></linearGradient>
+ <g id="p"><path d="M22.7 6h2.6l1 10-2.3 4-2.3-4z"/><circle cx="24" cy="4" r="3.6"/></g>
+ </defs>
+ <g fill="url(#c)">
+ <path fill-rule="evenodd" d="M24 5a19 19 0 1 1 0 38 19 19 0 1 1 0-38m0 3.7a15.3 15.3 0 1 0 0 30.6 15.3 15.3 0 1 0 0-30.6M24 16l8 8-8 8-8-8zM24 20.5L20.5 24l3.5 3.5 3.5-3.5z"/>
+ <use href="#p" transform="rotate(0 24 24)"/>
+ <use href="#p" transform="rotate(45 24 24)"/>
+ <use href="#p" transform="rotate(90 24 24)"/>
+ <use href="#p" transform="rotate(135 24 24)"/>
+ <use href="#p" transform="rotate(180 24 24)"/>
+ <use href="#p" transform="rotate(225 24 24)"/>
+ <use href="#p" transform="rotate(270 24 24)"/>
+ <use href="#p" transform="rotate(315 24 24)"/>
+ </g>
+</svg>

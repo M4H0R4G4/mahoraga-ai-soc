@@ -1,0 +1,32 @@
+[
+  {
+    "source": "endpoint",
+    "host": {"name": "ws-fin-08"},
+    "user": {"name": "beatriz"},
+    "event": {"code": 4625, "action": "Failed login"},
+    "src_ip": "203.0.113.42",
+    "destination": {"ip": "10.3.0.18", "port": 3389},
+    "message": "Repeated failed login authentication failure",
+    "count": 37,
+    "criticality": 5
+  },
+  {
+    "sourcetype": "WinEventLog:Security",
+    "ComputerName": "ws-fin-08",
+    "EventCode": 4624,
+    "TargetUserName": "beatriz",
+    "IpAddress": "203.0.113.42",
+    "port": 3389,
+    "Message": "Successful login from unusual location compromised account",
+    "criticality": 5
+  },
+  {
+    "sourcetype": "Sysmon",
+    "Computer": "ws-fin-08",
+    "EventID": 1,
+    "User": "beatriz",
+    "Image": "powershell.exe",
+    "message": "EDR suspicious PowerShell script execution malware detected",
+    "criticality": 5
+  }
+]
